@@ -308,7 +308,7 @@ function openNovelModal(card){
       '<h3 class="modal-title">' + title.textContent + '</h3>' +
       '<p class="modal-brief">' + brief.textContent + '</p>' +
       '<p class="modal-desc">' + desc + '</p>' +
-      '<a href="#pricing" class="btn btn-lime modal-btn" data-modal-close>Записаться</a>' +
+      '<a href="https://vk.ru/alfafitpechora" target="_blank" rel="noopener" class="btn btn-lime modal-btn">Узнать больше в ВК</a>' +
     '</div>';
   modal.classList.add('open');
   document.body.classList.add('no-scroll');
@@ -350,7 +350,8 @@ function openTrainerModal(trainer){
   var img = trainer.querySelector('.trainer-img img'),
       name = trainer.querySelector('h3'),
       role = trainer.querySelector('.trainer-role'),
-      desc = trainer.getAttribute('data-desc') || '';
+      desc = trainer.getAttribute('data-desc') || '',
+      vk = trainer.getAttribute('data-vk') || '';
   tModalBody.innerHTML =
     '<div class="modal-media"><img src="' + img.getAttribute('src') + '" alt="' + (img.getAttribute('alt')||'') + '">' +
     '<span class="modal-tag">' + role.textContent + '</span></div>' +
@@ -358,7 +359,7 @@ function openTrainerModal(trainer){
       '<h3 class="modal-title">' + name.textContent + '</h3>' +
       '<p class="modal-brief">' + role.textContent + '</p>' +
       '<p class="modal-desc">' + desc + '</p>' +
-      '<a href="#pricing" class="btn btn-lime modal-btn" data-modal-close>Записаться на тренировку</a>' +
+      (vk ? '<a href="' + vk + '" target="_blank" rel="noopener" class="btn btn-lime modal-btn">Знакомство в ВК</a>' : '<a href="#pricing" class="btn btn-lime modal-btn" data-modal-close>Записаться на тренировку</a>') +
     '</div>';
   tModal.classList.add('open');
   document.body.classList.add('no-scroll');
@@ -408,7 +409,7 @@ function openPriceModal(price){
       (rowsHtml ? '<div class="modal-prices">' + rowsHtml + '</div>' : '') +
       '<p class="modal-desc">' + desc + '</p>' +
       '<ul class="modal-list">' + listHtml + '</ul>' +
-      '<a href="#top" class="btn btn-lime modal-btn" data-modal-close>Записаться в клуб</a>' +
+      '<a href="https://vk.com/album-237003950_310465125" target="_blank" rel="noopener" class="btn btn-lime modal-btn">Прайс в ВК</a>' +
     '</div>';
   pModal.classList.add('open');
   document.body.classList.add('no-scroll');
@@ -459,7 +460,7 @@ function openNews(n){
       '<div class="news-cat modal-cat">' + n.cat + '</div>' +
       '<h3 class="modal-title">' + n.title + '</h3>' +
       '<p class="modal-desc">' + n.desc + '</p>' +
-      '<a href="#pricing" class="btn btn-lime modal-btn" data-modal-close>Записаться в клуб</a>' +
+      '<a href="https://vk.ru/alfafitpechora" target="_blank" rel="noopener" class="btn btn-lime modal-btn">Подробнее в ВК</a>' +
     '</div>';
   nModal.classList.add('open');
   document.body.classList.add('no-scroll');
