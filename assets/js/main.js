@@ -10,6 +10,7 @@
     if(done) return;
     done = true;
     pre.classList.add('done');
+    pre.setAttribute('aria-hidden','true');
     document.body.classList.remove('preloader-open');
     if(targetId){
       setTimeout(function(){
@@ -45,9 +46,20 @@
       close(c.getAttribute('data-pre-to'));
     });
   });
-  // если юзер заскроллил — тоже закрываем
-  window.addEventListener('wheel', function(){ close(null); }, {passive:true, once:true});
-  window.addEventListener('touchmove', function(){ close(null); }, {passive:true, once:true});
+  // если юзер прокрутил страницу — закрываем,
+  // но горизонтальный свайп по компактной карусели не закрывает визитку
+  var inCarousel = function(e){
+    var t = e.target;
+    return t && t.closest && t.closest('.preloader-grid');
+  };
+  window.addEventListener('wheel', function(e){
+    if(inCarousel(e)) return;
+    close(null);
+  }, {passive:true});
+  window.addEventListener('touchmove', function(e){
+    if(inCarousel(e)) return;
+    close(null);
+  }, {passive:true});
   window.__closePreloader = close;
 })();
 
@@ -138,6 +150,63 @@ if(aboutBtn && aboutExtras){
       aboutExtras.scrollIntoView({behavior:'smooth', block:'nearest', inline:'nearest'});
     }, 80);
   });
+}
+
+// ---------- Why us: аккордеон ----------
+var whyList = document.querySelector('.why-list');
+if(whyList){
+  var whyItems = whyList.querySelectorAll('.why-item');
+  whyItems.forEach(function(item){
+    var head = item.querySelector('.why-head');
+    if(!head) return;
+    head.addEventListener('click', function(){
+      var isOpen = item.classList.contains('is-open');
+      // закрываем остальные и обновляем их aria-expanded
+      whyItems.forEach(function(it){
+        if(it !== item){
+          it.classList.remove('is-open');
+          var h = it.querySelector('.why-head');
+          if(h) h.setAttribute('aria-expanded','false');
+        }
+      });
+      item.classList.toggle('is-open', !isOpen);
+      head.setAttribute('aria-expanded', (!isOpen).toString());
+    });
+  });
+}
+
+// ---------- Gallery автослайдер (без кнопок) ----------
+var gallery = document.querySelector('[data-gallery-slider]');
+if(gallery){
+  var gslides = gallery.querySelectorAll('.gslide');
+  var gProgress = document.querySelector('.gallery-progress span');
+  var gIdx = 0;
+  var gTimer = null;
+  var G_INTERVAL = 5500;
+
+  function gGo(n){
+    gslides[gIdx].classList.remove('is-active');
+    gIdx = (n + gslides.length) % gslides.length;
+    gslides[gIdx].classList.add('is-active');
+    // перезапуск полосы прогресса
+    if(gProgress){
+      gProgress.classList.remove('is-run');
+      // форсируем перезапуск анимации
+      void gProgress.offsetWidth;
+      gProgress.classList.add('is-run');
+    }
+  }
+
+  function gStart(){
+    if(gTimer) clearInterval(gTimer);
+    gTimer = setInterval(function(){
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        gGo(gIdx + 1);
+      }
+    }, G_INTERVAL);
+  }
+
+  gStart();
 }
 
 // ---------- Hero slider ----------
@@ -518,7 +587,109 @@ if(toTop){
       });
     }, {threshold:0.12});
     groups.forEach(function(g){ obs.observe(g); });
+    // страховка: секции, уже видимые на старте, активируем сразу
+    setTimeout(function(){
+      groups.forEach(function(g){
+        if(!g.querySelector('[data-reveal].in')){
+          var r = g.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          if(r.top < vh && r.bottom > 0){
+            activate(g);
+            obs.unobserve(g);
+          }
+        }
+      });
+    }, 300);
+    // дополнительный триггер на скролл: если IO не сработал, а секция видима — активируем
+    var tried = false;
+    window.addEventListener('scroll', function(){
+      if(tried) return;
+      var anyHidden = false;
+      groups.forEach(function(g){
+        if(!g.querySelector('[data-reveal].in')){
+          var r = g.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          if(r.top < vh && r.bottom > 0){ activate(g); obs.unobserve(g); }
+          else { anyHidden = true; }
+        }
+      });
+      tried = !anyHidden;
+    }, {passive:true});
   } else {
     groups.forEach(function(g){ activate(g); });
   }
+})();
+
+// ---------- Theme switcher (тёмная / светлая / авто) ----------
+(function(){
+  var root = document.documentElement;
+  var STORE = 'alfafitness-theme';
+  var btn = document.getElementById('themeBtn');
+  var menu = document.getElementById('themeMenu');
+  if(!btn || !menu) return;
+
+  // системное предпочтение
+  var media = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
+
+  function themeFromPrefs(){
+    return (media && media.matches) ? 'light' : 'dark';
+  }
+
+  function applyTheme(mode){
+    // mode: 'light' | 'dark' | 'auto'
+    var effective = mode === 'auto' ? themeFromPrefs() : mode;
+    root.setAttribute('data-theme', effective);
+    root.setAttribute('data-mode', mode);
+    try { localStorage.setItem(STORE, mode); } catch(e){}
+    // подсветка активного пункта
+    var opts = menu.querySelectorAll('[data-theme-opt]');
+    opts.forEach(function(o){
+      o.classList.toggle('is-active', o.getAttribute('data-theme-opt') === mode);
+      o.setAttribute('aria-checked', o.getAttribute('data-theme-opt') === mode ? 'true' : 'false');
+    });
+  }
+
+  // инициализация: по умолчанию тёмная (как было на сайте), светлая/авто — по выбору
+  var saved = null;
+  try { saved = localStorage.getItem(STORE); } catch(e){}
+  applyTheme(saved || 'dark');
+
+  // при изменении системной схемы
+  if(media && media.addEventListener){
+    media.addEventListener('change', function(){
+      if(root.getAttribute('data-mode') === 'auto') applyTheme('auto');
+    });
+  }
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = menu.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('[data-theme-opt]').forEach(function(o){
+    o.addEventListener('click', function(){
+      applyTheme(o.getAttribute('data-theme-opt'));
+      menu.classList.remove('is-open');
+      btn.setAttribute('aria-expanded','false');
+    });
+  });
+  // закрыть по клику вне
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.theme-btn') && !e.target.closest('.theme-menu')){
+      menu.classList.remove('is-open');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
+  // по Esc
+  window.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ menu.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); }
+  });
+
+  // видимость кнопки — вместе с "наверх"
+  var toTopBtn = document.getElementById('toTop');
+  var onScrollTheme = function(){
+    btn.classList.toggle('is-visible', window.scrollY > 500);
+  };
+  window.addEventListener('scroll', onScrollTheme, {passive:true});
+  onScrollTheme();
 })();
