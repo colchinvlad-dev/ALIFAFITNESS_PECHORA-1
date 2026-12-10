@@ -17,6 +17,9 @@
     --border:rgba(255,255,255,.14);
     --card-bg:#191d12;
     --legend:#8a9a1e;
+    --p6:#9ee24a;
+    --p12:#35ce8d;
+    --on-p:#1a1c14;
     --shadow-color:rgba(0,0,0,.5);
     --overlay:rgba(13,15,10,.85);
   }
@@ -1095,6 +1098,61 @@
 
   .price-link.btn:hover {
     background:#23271a
+  }
+
+  /* --- цветные карточки абонементов (одинаковы в светлой и тёмной теме) --- */
+  .price.p6,
+  .price.p12 {
+    border-color:transparent;
+    color:var(--on-p)
+  }
+
+  .price.p6 {
+    background:var(--p6)
+  }
+
+  .price.p12 {
+    background:var(--p12)
+  }
+
+  .price.p6 .price-dur,
+  .price.p12 .price-dur {
+    color:rgba(26,28,20,.7)
+  }
+
+  .price.p6 .price-desc,
+  .price.p12 .price-desc {
+    color:rgba(26,28,20,.75)
+  }
+
+  .price.p6 .price-list li,
+  .price.p12 .price-list li,
+  .price.p6 .price-row,
+  .price.p12 .price-row {
+    border-top:1px solid rgba(26,28,20,.18)
+  }
+
+  .price.p6 .price-row:last-child,
+  .price.p12 .price-row:last-child {
+    border-bottom:1px solid rgba(26,28,20,.18)
+  }
+
+  .price.p6 .price-list li::before,
+  .price.p12 .price-list li::before {
+    color:var(--on-p)
+  }
+
+  .price.p6 .price-row span,
+  .price.p12 .price-row span {
+    color:rgba(26,28,20,.7)
+  }
+
+  .price.p6 .price-link.btn,
+  .price.p12 .price-link.btn,
+  .price.p6 .price-badge,
+  .price.p12 .price-badge {
+    background:var(--dark);
+    color:#fff
   }
 
   /* модалка цен */
