@@ -262,7 +262,6 @@ document.querySelectorAll('[data-carousel]').forEach(function(carousel){
   var prev = carousel.querySelector('[data-carousel-prev]');
   var next = carousel.querySelector('[data-carousel-next]');
   if(!track || !prev || !next) return;
-  var isAuto = carousel.getAttribute('data-carousel') === 'novel' || carousel.getAttribute('data-carousel') === 'trainer' || carousel.getAttribute('data-carousel') === 'price' || carousel.getAttribute('data-carousel') === 'news';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced){ track.style.scrollBehavior = 'auto'; }
 
@@ -278,24 +277,14 @@ document.querySelectorAll('[data-carousel]').forEach(function(carousel){
     target = Math.max(0, Math.min(target, maxScroll()));
     track.scrollTo({left: target, behavior:'smooth'});
   };
-  next.addEventListener('click', function(){ scrollByStep(1); resetAuto(); });
-  prev.addEventListener('click', function(){ scrollByStep(-1); resetAuto(); });
+  next.addEventListener('click', function(){ scrollByStep(1); });
+  prev.addEventListener('click', function(){ scrollByStep(-1); });
   // по краям — бесшовный перескок в начало/конец
   track.addEventListener('scroll', function(){
     if(track.scrollLeft >= maxScroll() - 4){
-      setTimeout(function(){ track.scrollTo({left:0, behavior:'smooth'}); }, 1200);
+      setTimeout(function(){ track.scrollTo({left:0, behavior:'smooth'}); }, 2500);
     }
   });
-
-  // авто-прокрутка ("Новинки", "Тренеры", "Абонементы")
-  var autoDelay = carousel.getAttribute('data-carousel') === 'price' ? 6500 : 3800;
-  var autoTimer = null;
-  function resetAuto(){
-    if(!isAuto || reduced) return;
-    if(autoTimer) clearInterval(autoTimer);
-    autoTimer = setInterval(function(){ scrollByStep(1); }, autoDelay);
-  }
-  resetAuto();
 });
 
 // ---------- Modal: "Узнать больше" (novelties) ----------
