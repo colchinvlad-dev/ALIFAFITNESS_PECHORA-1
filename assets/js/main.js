@@ -280,9 +280,18 @@ document.querySelectorAll('[data-carousel]').forEach(function(carousel){
   next.addEventListener('click', function(){ scrollByStep(1); });
   prev.addEventListener('click', function(){ scrollByStep(-1); });
   // по краям — бесшовный перескок в начало/конец
+  var edgeTimer = null;
   track.addEventListener('scroll', function(){
     if(track.scrollLeft >= maxScroll() - 4){
-      setTimeout(function(){ track.scrollTo({left:0, behavior:'smooth'}); }, 2500);
+      if(!edgeTimer){
+        edgeTimer = setTimeout(function(){
+          edgeTimer = null;
+          track.scrollTo({left:0, behavior:'smooth'});
+        }, 2500);
+      }
+    } else if(edgeTimer){
+      clearTimeout(edgeTimer);
+      edgeTimer = null;
     }
   });
 });
