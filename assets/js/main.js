@@ -2,6 +2,15 @@
 (function(){
   var pre = document.getElementById('preloader');
   if(!pre) return;
+  // Если пришли с галереи — сразу скрываем прелоадер без показа
+  try {
+    if(sessionStorage.getItem('skip-preloader') === '1'){
+      sessionStorage.removeItem('skip-preloader');
+      pre.classList.add('done');
+      pre.setAttribute('aria-hidden','true');
+      return;
+    }
+  } catch(e){}
   // блокируем прокрутку, пока прелоадер открыт
   document.body.classList.add('preloader-open');
   var cards = pre.querySelectorAll('[data-pre-to]');

@@ -1,0 +1,445 @@
+/* ============================================================
+   Галерея ALFAFITNESS (gallery.html) — отдельные стили,
+   чтобы не пересекаться с основным style.css
+   ============================================================ */
+
+/* ---------- Hero галереи ---------- */
+.gal-hero {
+  position:relative;
+  overflow:hidden;
+  background:var(--dark);
+  color:#fff;
+  padding:96px 0 120px
+}
+
+.gal-hero-bg {
+  position:absolute;
+  inset:0;
+  z-index:0
+}
+
+.gal-hero-bg img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+
+.gal-hero-overlay {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(180deg, rgba(13,15,10,.82) 0%, rgba(13,15,10,.65) 50%, rgba(13,15,10,.9) 100%)
+}
+
+.gal-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(198,244,50,.12), transparent 55%);
+  pointer-events:none
+}
+
+.gal-hero-inner {
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  margin:0 auto;
+  text-align:center
+}
+
+.gal-eyebrow {
+  font-size:13px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--lime);
+  font-weight:700;
+  margin-bottom:22px
+}
+
+.gal-hero h1 {
+  font-size:clamp(34px,5.5vw,64px);
+  line-height:1.02;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  font-weight:900
+}
+
+.gal-hero-sub {
+  margin:22px auto 34px;
+  max-width:560px;
+  font-size:clamp(16px,1.4vw,18px);
+  color:rgba(255,255,255,.88)
+}
+
+.gal-meta {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+  flex-wrap:wrap
+}
+
+/* бегущая строка внизу hero */
+.gal-hero-strip {
+  position:absolute;
+  left:0;right:0;bottom:0;
+  z-index:2;
+  background:var(--lime);
+  color:var(--on-lime);
+  overflow:hidden;
+  display:flex;
+  white-space:nowrap
+}
+
+.gal-hero-strip div {
+  display:flex;
+  align-items:center;
+  gap:32px;
+  padding:14px 32px;
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  animation:galTick 22s linear infinite;
+  flex:none
+}
+
+.gal-hero-strip div span {
+  color:rgba(26,28,20,.45)
+}
+
+@keyframes galTick {
+  from{transform:translateX(0)}
+  to{transform:translateX(-100%)}
+}
+
+/* ---------- Сетка фото (ряды/колонки) ---------- */
+.gal-section {
+  scroll-margin-top:90px
+}
+
+.gal-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+  max-width:1240px;
+  margin:0 auto
+}
+
+.gal-item-item {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  cursor:zoom-in;
+  border:0;
+  background:none;
+  padding:0;
+  font-family:inherit;
+  color:inherit;
+  text-align:left
+}
+
+.gal-item-frame {
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 18px var(--shadow-color);
+  background:var(--card-bg);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s
+}
+
+.gal-item-item:hover .gal-item-frame {
+  transform:translateY(-4px);
+  box-shadow:0 18px 44px var(--shadow-color)
+}
+
+.gal-item-item img {
+  width:100%;
+  height:auto;
+  display:block;
+  aspect-ratio:5/4;
+  object-fit:cover
+}
+
+.gal-zoom {
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:38px;height:38px;
+  border-radius:50%;
+  background:rgba(13,15,10,.6);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  opacity:0;
+  transform:scale(.85);
+  transition:opacity .25s,transform .25s,background .25s
+}
+
+.gal-item-item:hover .gal-zoom,
+.gal-item-item:focus-visible .gal-zoom {
+  opacity:1;
+  transform:scale(1)
+}
+
+.gal-zoom svg {
+  width:20px;height:20px
+}
+
+.gal-zoom:hover {
+  background:var(--lime);
+  color:var(--on-lime)
+}
+
+.gal-caption {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px 4px 0
+}
+
+.gal-caption-num {
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.15em;
+  color:var(--lime);
+  color:#8a9a1e;
+  padding-top:2px;
+  flex:none
+}
+
+.gal-caption-text h3 {
+  font-size:16px;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:1.2
+}
+
+.gal-caption-text p {
+  margin-top:4px;
+  font-size:13px;
+  color:var(--text-soft);
+  line-height:1.5
+}
+
+/* ---------- Видео (вертикальные ролики, сетка) ---------- */
+.gal-videos {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  max-width:1100px;
+  margin:0 auto
+}
+
+.gal-video {
+  width:100%
+}
+
+.gal-video-frame {
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 4px 18px var(--shadow-color)
+}
+
+.gal-video-frame video {
+  width:100%;
+  display:block;
+  aspect-ratio:9/16;
+  object-fit:cover;
+  background:#000
+}
+
+.gal-video-caption {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:8px 4px 0
+}
+
+.gal-video-caption .gal-caption-text h3 {
+  font-size:16px;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:1.2
+}
+
+.dark-sec .gal-video-caption .gal-caption-text p {
+  color:rgba(255,255,255,.65)
+}
+
+/* ---------- Лайтбокс ---------- */
+.gal-lb {
+  position:fixed;
+  inset:0;
+  z-index:400;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:24px
+}
+
+.gal-lb.open {
+  display:flex
+}
+
+.gal-lb-overlay {
+  position:absolute;
+  inset:0;
+  background:rgba(8,9,6,.92);
+  opacity:0;
+  transition:opacity .3s;
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px)
+}
+
+.gal-lb.show .gal-lb-overlay {
+  opacity:1
+}
+
+.gal-lb-window {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1000px;
+  max-height:92vh;
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  transform:scale(.96) translateY(16px);
+  transition:opacity .35s,transform .4s cubic-bezier(.22,.61,.36,1)
+}
+
+.gal-lb.show .gal-lb-window {
+  opacity:1;
+  transform:scale(1) translateY(0)
+}
+
+.gal-lb-stage {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  min-height:0;
+  overflow:hidden
+}
+
+.gal-lb-img {
+  max-width:100%;
+  max-height:76vh;
+  object-fit:contain;
+  border-radius:12px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55)
+}
+
+.gal-lb-close {
+  position:absolute;
+  top:-8px;
+  right:-8px;
+  z-index:3;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:0;
+  background:rgba(13,15,10,.85);
+  color:#fff;
+  font-size:26px;line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .2s,transform .25s
+}
+
+.gal-lb-close:hover {
+  background:var(--lime);
+  color:var(--on-lime);
+  transform:rotate(90deg)
+}
+
+.gal-lb-nav {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:52px;height:52px;
+  border-radius:50%;
+  border:0;
+  background:rgba(13,15,10,.7);
+  color:#fff;
+  font-size:30px;line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .2s,color .2s
+}
+
+.gal-lb-nav:hover {
+  background:var(--lime);
+  color:var(--on-lime)
+}
+
+.gal-lb-prev { left:-26px }
+.gal-lb-next { right:-26px }
+
+.gal-lb-caption {
+  text-align:center;
+  margin-top:16px;
+  font-size:17px;
+  color:#fff;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  font-weight:700;
+  min-height:24px
+}
+
+.gal-lb-counter {
+  text-align:center;
+  margin-top:6px;
+  font-size:13px;
+  color:rgba(255,255,255,.55);
+  letter-spacing:.1em
+}
+
+.gal-lb-close:focus-visible,
+.gal-lb-nav:focus-visible {
+  outline:2px solid var(--lime);
+  outline-offset:2px
+}
+
+/* ---------- Адаптив ---------- */
+@media(max-width:1000px){
+  .gal-lb-prev{left:-6px}
+  .gal-lb-next{right:-6px}
+}
+
+@media(max-width:900px){
+  .gal-list{grid-template-columns:repeat(2,1fr)}
+  .gal-videos{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:680px){
+  .gal-hero{padding:64px 0 100px}
+  .gal-list,.gal-videos{gap:20px}
+  .gal-list{grid-template-columns:1fr}
+  .gal-videos{grid-template-columns:repeat(2,1fr)}
+  .gal-lb{padding:12px}
+  .gal-lb-close{top:6px;right:6px}
+  .gal-lb-nav{
+    top:auto;
+    bottom:-6px;
+    transform:none;
+    width:46px;height:46px
+  }
+  .gal-lb-prev{left:12px}
+  .gal-lb-next{right:12px}
+  .gal-lb-img{max-height:70vh}
+  .gal-caption-text h3{font-size:15px}
+  .gal-video-caption .gal-caption-text h3{font-size:15px}
+}
